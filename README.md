@@ -29,7 +29,7 @@ npx skills add nofea/agent-skills@scaffold-project
 
 What a scaffolded project gets:
 
-- **Specs:** `specs/` holds the product, the architecture and one folder per feature. Agents read it before coding and update it as they work.
+- **Specs:** `docs/` holds one of each spec for the whole project: product (with milestones), requirements, architecture, design, security and tasks. Milestones and features add sections to these files, never new ones. Agents read them before coding and update them as they work.
 - **Agent instructions:** `AGENTS.md` covers how to work in the repo, and `CLAUDE.md` imports it.
 - **Language-appropriate layout:** folders and tool config for Python, TypeScript/Node, Go, Rust, Java/Kotlin, C#/.NET or C/C++, with a generic fallback for anything else. Projects can be a CLI, library, web service/API, web app, mobile app, desktop app or game.
 - **Game projects:** Godot, Unity, Unreal, Bevy and MonoGame have their own setup, and other engines get a guided fallback. New projects also get Git LFS for binary assets. Godot, Bevy and MonoGame recipes were run end to end. The Unity and Unreal recipes haven't been run, so the agent marks them as unconfirmed.
@@ -122,7 +122,7 @@ How it works:
 - **Review** reports risks in an existing system, including unneeded components, without changing anything.
 - **Explain** describes how an existing system works, with a diagram and the likely reasoning, without changing anything.
 - **Unknown numbers** are estimated with visible arithmetic and labelled as assumptions, with a note on what would trigger a revisit.
-- **Decisions,** threat models, standards used and accepted risks go into `specs/architecture.md`, or your repo's existing architecture doc or ADRs. If you have none, it offers to create one.
+- **Decisions,** threat models, standards used and accepted risks go into `docs/architecture.md` and `docs/security.md` (one each for the whole project), or your repo's existing architecture doc or ADRs. If you have none, it offers to create one.
 
 Explanations are on by default, including a short decision card for each hard-to-reverse choice. Say "skip the explanations" for terse output.
 

@@ -157,11 +157,13 @@ For helping the user understand an existing system. Don't change anything.
 
 ## Recording
 
-Only Design and Change write to the doc, and only after approval.
+Only Design and Change write to the docs, and only after approval.
 
-1. **Find the architecture doc.** Use `specs/architecture.md`, or the repo's existing architecture doc or ADRs (short files that each record one decision) if it has those instead.
-2. **If there's no doc,** offer to create `specs/architecture.md` from [assets/architecture.md.tmpl](assets/architecture.md.tmpl). If there's no repo yet, ask where to save it. If the user declines, leave the outcome in the conversation.
-3. **Update it.** Keep the overview, components, data flow and constraints accurate, add each decision to Key decisions, and put each estimate in Assumptions with its revisit trigger. Fill in Security, with the standards used, threat model and accepted risks, and Lifecycle. Add any missing sections from the template, and any others the system needs, such as Hardware for block diagrams, power trees and budgets. Write `TBD` for details that don't exist yet, and `n/a` for those that don't apply. Note delegated decisions in the Why column. Set the status to Approved.
+There is one architecture doc and one security doc for the whole project. Never create a copy per milestone, phase, release, feature or component. A new milestone or change updates the existing docs.
+
+1. **Find the docs.** Use `docs/architecture.md` and `docs/security.md`, or the repo's existing architecture doc or ADRs (short files that each record one decision) if it has those instead.
+2. **If they don't exist,** offer to create `docs/architecture.md` from [assets/architecture.md.tmpl](assets/architecture.md.tmpl) and `docs/security.md` from [assets/security.md.tmpl](assets/security.md.tmpl). If there's no repo yet, ask where to save them. If the user declines, leave the outcome in the conversation.
+3. **Update them.** In the architecture doc, keep the overview, components, data flow and constraints accurate, add each decision to Key decisions, and put each estimate in Assumptions with its revisit trigger. Fill in Lifecycle. In the security doc, fill in the standards used, threat model and accepted risks. Add any missing sections from the template, and any others the system needs, such as Hardware for block diagrams, power trees and budgets. Write `TBD` for details that don't exist yet, and `n/a` for those that don't apply. Note delegated decisions in the Why column. Set the status to Approved.
 4. **Never delete a past decision.** Mark it as superseded and link to its replacement.
 
 ## Safety and legal duties

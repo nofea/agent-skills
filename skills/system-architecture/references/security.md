@@ -42,7 +42,7 @@ Every design gets one, sized to the system. A small app may need five lines, and
 4. **Threats:** at each boundary, ask what could go wrong. STRIDE is a useful prompt: spoofing, tampering, repudiation, information disclosure, denial of service, and elevation of privilege. Keep only the threats that are realistic for this system.
 5. **Mitigations:** give each threat a mitigation, or a recorded [waiver](#waivers).
 
-Threats that drive a hard-to-reverse choice get a decision card. Record the rest in the Security section of the architecture doc.
+Threats that drive a hard-to-reverse choice get a decision card. Record the rest in the threat model in `docs/security.md`, the one security doc for the project.
 
 ## Baseline
 
@@ -82,7 +82,7 @@ If a user asks to drop a core control, decline, explain the risk, and offer a sa
 Anything in the baseline or lifecycle minimums that isn't a core control can be waived if all of these are true:
 
 - The user accepts that specific risk, by name. "Go with your recommendation" or handing you the remaining decisions doesn't count.
-- The risk, reason, who accepted it, the date and a revisit trigger are recorded in the architecture doc's Accepted risks table. If there's no doc, put them in the conversation's final summary.
+- The risk, reason, who accepted it, the date and a revisit trigger are recorded in the Accepted risks table of `docs/security.md`. If there's no doc, put them in the conversation's final summary.
 - Any sector or legal duty is flagged too, because a user can't waive those here.
 
 ## Lifecycle minimums

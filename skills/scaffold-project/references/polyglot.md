@@ -14,7 +14,7 @@ Use this when the repo has more than one component in different languages, or mo
 │   │   └── CLAUDE.md        # @AGENTS.md
 │   └── web/
 ├── packages/                # shared libraries consumed by apps
-├── specs/                   # ONE spec tree for the whole product
+├── docs/                    # ONE set of specs for the whole product, never per component
 ├── scripts/doctor.sh
 ├── devenv.nix  devenv.yaml  # ONE dev environment, with every component's toolchain
 ├── Makefile                 # from Makefile.polyglot.tmpl, delegates to components
@@ -26,7 +26,7 @@ Use this when the repo has more than one component in different languages, or mo
 - Every component is a complete project as described in its language reference (manifest, src/test layout, tool config), but **without** a README.md, CONTRIBUTING.md, LICENSE, SECURITY.md, `.github/`, devenv files or a pre-commit config. Those live at the root. Combine each language's `languages.*` and packages in the root `devenv.nix`.
 - Each component Makefile comes from `Makefile.tmpl` **with the `repo-wide` block removed**. Its `security` target becomes just `security: security-deps`. Secrets, SAST and filesystem scans run once at the root.
 - Where a language ecosystem has a native workspace (pnpm workspaces, Cargo workspace, `go.work`), add the workspace file at the root **only** if two or more components share that language.
-- Shared code between languages goes through a contract (OpenAPI, protobuf, JSON Schema) kept in `packages/<name>-contract/`. Mention it in `specs/architecture.md`.
+- Shared code between languages goes through a contract (OpenAPI, protobuf, JSON Schema) kept in `packages/<name>-contract/`. Mention it in `docs/architecture.md`.
 
 A game with a dedicated server is a common case: `apps/game` holds the engine project, and `apps/server` holds the service, often in another language. Keep the engine project's own layout inside its folder. Put messages shared by both sides in `packages/<name>-contract/`.
 

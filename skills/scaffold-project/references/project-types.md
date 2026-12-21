@@ -8,7 +8,7 @@ Each type changes the layout described in the language reference. These are the 
 - Argument parser: the language default, listed in the language reference.
 - README: install (package manager, or a release binary), a `--help` excerpt, and common examples.
 - CI: `make ci-release` produces the binary or package in the CI container. Signing and publishing need distribution targets from the intake. See [release-signing.md](release-signing.md).
-- Exit codes and stderr/stdout conventions get a section in `specs/architecture.md`.
+- Exit codes and stderr/stdout conventions get a section in `docs/architecture.md`.
 
 ## Library
 
@@ -16,7 +16,7 @@ Each type changes the layout described in the language reference. These are the 
 - Packaging metadata goes in the manifest: description, license, repository, keywords.
 - An `examples/` folder, left empty except for a README that says what goes there.
 - README: install, a minimal usage snippet (`TODO:` until the API exists), versioning policy (semver), and the supported language/runtime versions.
-- `specs/architecture.md` has a "Public API and stability" section.
+- `docs/architecture.md` has a "Public API and stability" section.
 
 ## Web service / API
 
@@ -26,7 +26,7 @@ Each type changes the layout described in the language reference. These are the 
 - `Dockerfile` (multi-stage, non-root user, base image pinned by tag and named in full with its registry) and `.dockerignore`. Base images are in the language reference.
 - Makefile: `image-build` and `security-image` targets, which work with podman or docker.
 - README: run locally, configuration table (env vars), API docs pointer, and the container run command.
-- `specs/architecture.md` sections: endpoints overview, data storage, observability (logs, metrics), and deployment.
+- `docs/architecture.md` sections: endpoints overview, data storage, observability (logs, metrics), and deployment.
 
 ## Web app (frontend)
 
@@ -43,7 +43,7 @@ Each type changes the layout described in the language reference. These are the 
 - Store metadata, screenshots and release notes go in `store/`. Write a `README` there that says what goes where.
 - Signing and upload need distribution targets. See [release-signing.md](release-signing.md).
 - README: supported OS versions and how to run on a device or emulator.
-- `specs/architecture.md` sections: minimum OS versions, permissions and why each one is needed, and offline behaviour.
+- `docs/architecture.md` sections: minimum OS versions, permissions and why each one is needed, and offline behaviour.
 
 ## Desktop app
 
@@ -51,7 +51,7 @@ Each type changes the layout described in the language reference. These are the 
 - `make release` builds the unsigned app. Packaging as an installer, `.dmg` or MSIX is part of the release, and needs one runner per platform.
 - Signing, notarization and store submission need distribution targets. See [release-signing.md](release-signing.md).
 - README: supported platforms, and how users verify a download.
-- `specs/architecture.md` sections: supported platforms, update mechanism, and where user data is stored.
+- `docs/architecture.md` sections: supported platforms, update mechanism, and where user data is stored.
 
 ## Game
 
@@ -65,7 +65,7 @@ Ask which engine, then read its reference: [godot](engines/godot.md), [unity](en
 - `CONTRIBUTING.md`: list any host-installed editor under `{{prerequisites}}`, with its version and the variable that points to it.
 - `AGENTS.md`: add to `{{conventions}}` that logic goes in code, and that agents don't edit binary assets. See below for visual scripts.
 - README: supported platforms, minimum hardware, and controls.
-- `specs/architecture.md` sections: frame budget, target platforms and minimum hardware, save format and its version, networking model, and update approach. If `system-architecture` is installed, it can fill these in.
+- `docs/architecture.md` sections: frame budget, target platforms and minimum hardware, save format and its version, networking model, and update approach. If `system-architecture` is installed, it can fill these in.
 
 ### Shipped-build smoke test
 
