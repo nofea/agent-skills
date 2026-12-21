@@ -15,7 +15,7 @@ When rules conflict, the first match in this list wins:
 
 1. **What the language requires.** Code must compile and keep its meaning.
 2. **The security baseline.** See [Secure by design](#secure-by-design).
-3. **The repo's architecture docs.** Decisions recorded in `specs/architecture.md`, ADRs or similar are binding. If the best design contradicts one, follow the doc and flag it to the user, unless the doc breaks the security baseline.
+3. **The repo's architecture docs.** Decisions recorded in `docs/architecture.md`, `docs/security.md`, ADRs or similar are binding. If the best design contradicts one, follow the doc and flag it to the user, unless the doc breaks the security baseline.
 4. **SOLID.**
 5. **DRY.**
 6. **KISS.** It decides everything the rules above leave open.

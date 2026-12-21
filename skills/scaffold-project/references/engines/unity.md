@@ -13,7 +13,7 @@ Ask which Unity plan the user has, before the file plan.
 | Pro, or Enterprise and Industry with a serial | `-serial` activation in batch mode | Confirmed from Unity's manual |
 | Personal | **Decide with the user.** Unity's manual says Personal has no serial, activates through the Hub, and doesn't support manual activation. GameCI's docs still describe storing a Personal `.ulf` file as a secret | `unverified`, because the two sources conflict |
 
-If Personal activation doesn't work in CI, `make ci-check` can't run the engine. Then CI runs only the checks that don't need the engine: `fmt-check` and the repo-wide scans. Tell the user that CI doesn't prove the game builds, and record it in `specs/architecture.md`.
+If Personal activation doesn't work in CI, `make ci-check` can't run the engine. Then CI runs only the checks that don't need the engine: `fmt-check` and the repo-wide scans. Tell the user that CI doesn't prove the game builds, and record it in `docs/architecture.md`.
 
 Never write a licence, serial, email or password to the repo, an image or a log. They go in the CI's secrets. `-password` has to be passed as an argument, so never run these recipes with `set -x`.
 

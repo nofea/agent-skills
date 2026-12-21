@@ -25,7 +25,7 @@ Collect these facts before asking the user anything:
   | API docs | `Doxyfile`, Sphinx, TypeDoc, Dokka, doc comment lint rules |
   | Agent docs | AGENTS.md, CLAUDE.md, `.cursor/rules`, `.github/copilot-instructions.md` |
   | Binary assets | `.gitattributes`, `.lfsconfig`, `.p4config`, and large files already in history |
-  | Specs | `specs/`, `docs/adr`, `.specify/`, RFCs |
+  | Specs | `docs/*.md`, `specs/`, `docs/adr`, `.specify/`, RFCs, and any spec files split per milestone or feature |
 
 - **Current state:** run the existing build/lint/test commands, if they're cheap and safe, so you know the baseline before changing anything. Don't run deploy scripts or anything that needs credentials.
 
@@ -74,7 +74,7 @@ Check that `INPUT` and `EXCLUDE_PATTERNS` fit the repo's layout, including gener
 Show it before writing anything:
 
 ```
-CREATE  specs/product.md, specs/architecture.md, specs/features/001-…/ (×N)
+CREATE  docs/product.md, requirements.md, architecture.md, design.md, security.md, tasks.md
 CREATE  .github/workflows/security.yml        (existing ci.yml kept; security added as a separate workflow)
 MODIFY  Makefile                              + security, security-*, check, doctor (existing targets untouched)
 MODIFY  .pre-commit-config.yaml               + gitleaks hook
@@ -88,13 +88,15 @@ Then wait. Apply only what was approved. If CI exists, add security scanning as 
 
 ## Reverse-engineering specs
 
+All specs go into the single project-wide files described in [specs.md](specs.md#one-file-per-spec-type), never one file or folder per feature or milestone.
+
 1. **Map the product.** Read the README, entry points (CLI commands, routes, public API exports, UI routes), tests, and the git log subjects (`git log --oneline -200` is read-only, so it's allowed).
-2. **Propose features.** One per user-visible capability, named from the user's point of view, in rough dependency order. Show the list as a numbered table (`001-…`) with a one-line description and the main code paths. Ask the user to approve, merge, split or rename. For large codebases, also ask whether to spec everything now or the top N first and the rest as stubs (`requirements.md` with Status and summary only).
-3. **Write the specs** for each approved feature:
-   - `requirements.md`: `Status: Implemented`. EARS criteria describe **current behaviour**, derived from the code and tests. Mark criteria with no test coverage `(untested)`.
+2. **Propose features.** One per user-visible capability, named from the user's point of view, in rough dependency order. Show the list as a table (`F001`, `F002`, …) with a one-line description and the main code paths. Ask the user to approve, merge, split or rename. For large codebases, also ask whether to spec everything now or the top N first and the rest as stubs (an index row and a summary only).
+3. **Write the specs** for each approved feature, as sections in the shared files:
+   - `requirements.md`: status `Implemented` in the feature index. EARS criteria (`FNNN-R1`…) describe **current behaviour**, derived from the code and tests. Mark criteria with no test coverage `(untested)`.
    - `design.md`: how it is actually built, with file paths and the interfaces involved.
    - `tasks.md`: no implementation tasks (it's already built). Under "Discovered while working", list the gaps you found: untested requirements, TODO/FIXME comments, apparent bugs, missing error handling, and security findings.
-4. **Write `product.md` and `architecture.md`** from the code, marked `Status: Draft (reverse-engineered, needs review)`. Never invent users, goals or metrics. Write `TODO:` where the code can't tell you.
-5. **Index** everything in `specs/features/README.md`.
+4. **Write `product.md`, `architecture.md` and `security.md`** from the code, marked `Status: Draft (reverse-engineered, needs review)`. Put shipped work in milestone `M0: Existing`, unless the git history or the user gives real milestones. Never invent users, goals, metrics or threats. Write `TODO:` where the code can't tell you.
+5. **Merge split specs.** If the repo already has specs split per milestone, phase or feature, including an older `specs/` tree from this skill, the change plan merges them into the single files and keeps every ID, task and status. Old requirement IDs like `R3` in feature `003` become `F003-R3`, and tests that cite them get a note in the hand-off.
 
 If the repo already has `docs/adr`, RFCs or Spec Kit files, link to them from `architecture.md` and don't duplicate their content.

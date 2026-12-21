@@ -34,13 +34,13 @@ Always use the Makefile, inside `devenv shell`, which provides every tool. CI ru
 
 ## Workflow: specs first
 
-`specs/` is the source of truth for what to build.
+The specs in `docs/` are the source of truth for what to build. There is exactly one of each for the whole project: `product.md` (including milestones), `requirements.md`, `architecture.md`, `design.md`, `security.md` and `tasks.md`. Never split a spec by milestone, phase, release or feature. A new milestone or feature adds sections and rows to these files, never new spec files.
 
-1. Before changing behaviour, find the feature in `specs/features/NNN-name/`. If none exists and the change isn't trivial, draft `requirements.md` (EARS criteria, IDs `R1`, `R2`…), `design.md` and `tasks.md` from the existing ones, and ask for review before coding.
-2. Work through `tasks.md` in order. Tick tasks off as you finish them, and add any new tasks you discover.
-3. Write tests that refer to requirement IDs (`R3`) in their names or comments.
+1. Before changing behaviour, find the feature (`FNNN`) in `docs/requirements.md`. If none exists and the change isn't trivial, add its sections to `requirements.md` (EARS criteria, IDs `FNNN-R1`…), `design.md` and `tasks.md` (under its milestone), and ask for review before coding.
+2. Work through the feature's tasks in order. Tick them off as you finish them, and add any new tasks you discover.
+3. Write tests that refer to requirement IDs (`F003-R3`) in their names or comments.
 4. If the code has to differ from the spec, update the spec in the same change, or stop and ask.
-5. Update `specs/architecture.md` when components, data flow or key decisions change. Update `specs/features/README.md` when a status changes.
+5. Update `docs/architecture.md` when components, data flow or key decisions change, and `docs/security.md` when assets, trust boundaries or threats change. Update the feature index in `docs/requirements.md` when a status changes.
 
 ## Conventions
 

@@ -47,13 +47,16 @@ Run the commands below inside `devenv shell`. Add new tools to `devenv.nix`, and
 
 ## How we work: specs first
 
-Changes start from a spec in [`specs/`](specs/):
+Changes start from the specs in [`docs/`](docs/). There is one of each for the whole project:
 
-- `specs/product.md`: who it's for and what it should do
-- `specs/architecture.md`: how it's built
-- `specs/features/NNN-name/`: one folder per feature, with `requirements.md` (testable acceptance criteria), `design.md` and `tasks.md`
+- `docs/product.md`: who it's for, what it should do, and the milestones
+- `docs/requirements.md`: every feature, with testable acceptance criteria
+- `docs/architecture.md`: how it's built
+- `docs/design.md`: how each feature works
+- `docs/security.md`: the threat model and how it's mitigated
+- `docs/tasks.md`: the work, grouped by milestone
 
-For a new feature, copy an existing feature folder (or write one from scratch), take the next number, set `Status: Draft`, and get it reviewed before building. Add it to `specs/features/README.md`.
+For a new feature, take the next ID (`FNNN`), add it to the feature index in `requirements.md` with its milestone and `Status: Draft`, add its sections to `requirements.md`, `design.md` and `tasks.md`, and get it reviewed before building. Don't create new spec files for a feature or milestone.
 
 ## Pull request checklist
 
