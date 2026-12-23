@@ -127,7 +127,7 @@ Dependabot ecosystem: `uv`, and `docker` for `/ci`. Docker ignore extras: `.venv
 
 ```dockerfile
 FROM docker.io/library/python:3.13-slim AS build
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+COPY --from=ghcr.io/astral-sh/uv:<version> /uv /usr/local/bin/uv
 WORKDIR /app
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
 COPY pyproject.toml uv.lock ./
@@ -145,4 +145,4 @@ EXPOSE 8000
 CMD ["uvicorn", "<pkg>.app:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-Match the Python tag to `.python-version`, and pin the uv image to a version rather than `latest`.
+Match the Python tag to `.python-version`, and replace `<version>` with the same uv release as the CI container.

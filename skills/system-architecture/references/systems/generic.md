@@ -1,6 +1,6 @@
 # Other systems
 
-Use this when no other guide fits. Examples include browser extensions, plugins and smart contracts. If you can look things up, find the type's own widely used guidance before proposing a shape, and follow it for anything this file doesn't cover. Say which source you used. If you can't, say you're relying on general knowledge.
+Use this when no other guide fits. Examples include browser extensions, plugins and smart contracts. For anything this file doesn't cover, use the platform's official documentation, such as the browser vendor's extension docs, within the [source limits](../security.md#allowed-sources). Say which source you used. If there's no official source, say you're relying on general knowledge.
 
 Work out the shape from these questions:
 

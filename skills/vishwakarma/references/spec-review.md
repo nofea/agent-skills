@@ -36,7 +36,7 @@ Then tell Vishwakarma, in subagent mode, or yourself, in main-session mode, whic
 
 ## Without egm
 
-If `egm` isn't installed, or the host can't start subagents (egm stops in that case), use [fallbacks.md](fallbacks.md#spec-review). Tell the user once per run that egm would give a stronger review, and how to install it. Install the whole plugin, never just its skills. In Claude Code:
+If `egm` isn't installed, or the host can't start subagents (egm stops in that case), use [fallbacks.md](fallbacks.md#spec-review). Tell the user once per run that egm would give a stronger review, and how to install it. It's third-party code, so the user installs it. Never run these commands yourself. Install the whole plugin, never just its skills. In Claude Code:
 
 ```
 claude plugin marketplace add google/elephant-goldfish-model

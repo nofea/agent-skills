@@ -53,7 +53,7 @@ How it works:
 4. It generates the files and specs. In an existing repo, it reverse-engineers the specs from the code.
 5. It runs `make doctor` and `make check`, then reports the results and your next steps.
 
-The skill never runs git commands that change state, so committing stays with you. It also asks before installing tools or overwriting existing files. It never creates signing keys or publishes anything. It lists that setup for you instead.
+The skill never runs git commands that change state, so committing stays with you. It also asks before installing tools or overwriting existing files. Tools come from package managers or checksum-verified releases, never from a downloaded script, and you install Nix yourself. It never creates signing keys or publishes anything. It lists that setup for you instead.
 
 ### readable-code
 
@@ -88,7 +88,7 @@ The rules:
 - **Real needs only:** SOLID and DRY only win over a concrete problem in today's code. They never justify interfaces, layers or extension points for an imagined future.
 - **DRY means knowledge:** two places that encode the same rule get merged straight away. Code that only looks alike stays separate.
 - **Native idioms:** principles are applied through functions, modules, traits or protocols, with no classes added just to satisfy a principle.
-- **Secure by design:** every change gets a short security check. Sensitive code and larger changes also get a lookup of current standards, such as OWASP and SEI CERT. Core controls can't be waived, and other practices need you to accept the specific risk.
+- **Secure by design:** every change gets a short security check. Sensitive code and larger changes also get a lookup of current standards, such as OWASP and SEI CERT, from official sources only. Core controls can't be waived, and other practices need you to accept the specific risk.
 - **Lifecycle:** code stays upgradable, production faults are diagnosed from logs and telemetry only, and developer-mode code can't reach production. These rules apply even if no standard covers them.
 - **Games:** a project states a frame budget, and a profiler result that misses it justifies pooling, ECS or similar structure. Saves, mods and network messages count as untrusted input. Reviews say which visual scripts, such as Blueprints, weren't read.
 
@@ -110,7 +110,7 @@ npx skills add nofea/agent-skills@system-architecture
 The rules:
 
 - **Simplest shape first:** each system type has a simple starting shape, and each addition needs a stated requirement, ideally with a number. Security components can instead trace to a named threat or an applicable control.
-- **Secure by design:** it looks up current standards for the system, such as OWASP, NIST, ETSI and IEC 62443, builds a threat model, and applies a security baseline that outranks recorded decisions. Core controls can't be waived, and other controls need you to accept the specific risk.
+- **Secure by design:** it looks up current standards for the system, such as OWASP, NIST, ETSI and IEC 62443, from official sources only, builds a threat model, and applies a security baseline that outranks recorded decisions. Core controls can't be waived, and other controls need you to accept the specific risk.
 - **Lifecycle:** every design plans for upgrades and patching, field debugging through logs and telemetry only, and a developer mode that can't reach production. These rules apply even if no standard covers them, and a stricter standard wins.
 - **You confirm the system type:** the skill covers services and web apps, data and event systems, AI and agent systems, local software, games, and embedded devices with firmware and electronics. Anything else uses a generic guide. A system can combine types.
 - **Decision level:** it decides what to use, but doesn't write infrastructure config. For electronics, it stops at block diagrams, power trees and part requirements, with no schematics or PCB layouts.
