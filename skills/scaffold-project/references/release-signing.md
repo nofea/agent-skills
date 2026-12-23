@@ -288,12 +288,17 @@ Create a password-protected `rc` branch in Steamworks, and keep the app build sc
         env:
           STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
           STEAM_CONFIG_VDF: ${{ secrets.STEAM_CONFIG_VDF }}
+          STEAMCMD_SHA256: cebf0046bfd08cf45da6bc094ae47aa39ebf4155e5ede41373b579b8f1071e7c
         run: |
           mkdir -p "$RUNNER_TEMP/steamcmd" "$HOME/Steam/config"
-          curl -fsSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz | tar xz -C "$RUNNER_TEMP/steamcmd"
+          curl -fsSLo "$RUNNER_TEMP/steamcmd.tar.gz" https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz
+          echo "$STEAMCMD_SHA256  $RUNNER_TEMP/steamcmd.tar.gz" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/steamcmd.tar.gz" -C "$RUNNER_TEMP/steamcmd"
           base64 -d <<<"$STEAM_CONFIG_VDF" > "$HOME/Steam/config/config.vdf"
           "$RUNNER_TEMP/steamcmd/steamcmd.sh" +login "$STEAM_USERNAME" +run_app_build "$PWD/store/steam/app_build.vdf" +quit
 ```
+
+The checksum was taken from Valve's download on 2026-12-23. Valve doesn't publish one, so if the check fails, a human should find out why before changing it. `steamcmd` still updates itself from Valve when it runs.
 
 `SetLive` must name a non-default branch. Steam can't set `default` live from a build, and that's the rule this recipe relies on. To go public, a human sets the build live on the default branch in the App Admin panel. Check where `steamcmd` keeps `config.vdf` on the first run, because the path above is `unverified`.
 
@@ -308,7 +313,7 @@ A finished `butler push` is live right away, and `--hidden` only works when a ch
         run: butler push release <user>/<game>:<platform>-rc --userversion "$GITHUB_REF_NAME" --hidden
 ```
 
-Add a step before this one to install butler from itch.io's download page. To go public, a human downloads the signed artefact and runs `butler push` to the public `<platform>` channel. Whether later pushes to an `-rc` channel stay hidden is `unverified`, so check the Edit game page after the second push. If a key appears in a public log, revoke it at once.
+Add a step before this one that downloads a named butler version from itch.io and checks it against a SHA-256 stored in the workflow. To go public, a human downloads the signed artefact and runs `butler push` to the public `<platform>` channel. Whether later pushes to an `-rc` channel stay hidden is `unverified`, so check the Edit game page after the second push. If a key appears in a public log, revoke it at once.
 
 #### Epic Games Store
 

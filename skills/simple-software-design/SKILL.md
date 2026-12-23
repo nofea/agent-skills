@@ -39,7 +39,7 @@ The guard doesn't apply to secure practices, which are always in. New security s
 Read [references/secure-coding.md](references/secure-coding.md) before your first code change or review in a conversation.
 
 - **Run the [short check](references/secure-coding.md#short-check)** on every change, however small.
-- **Look up current standards** for the language, framework and context when the change needs a design pass or touches sensitive code. [The triggers and steps](references/secure-coding.md#when-to-look-up-standards) cover when and how. Label anything you couldn't verify.
+- **Look up current standards** for the language, framework and context when the change needs a design pass or touches sensitive code. [The triggers and steps](references/secure-coding.md#when-to-look-up-standards) cover when and how, and which [sources are allowed](references/secure-coding.md#allowed-sources). Label anything you couldn't verify.
 - **Hold the core controls.** The user can't waive the [core controls](references/secure-coding.md#core-controls). Other practices need a [recorded waiver](references/secure-coding.md#waivers) that accepts the specific risk.
 - **Keep the [lifecycle minimums](references/secure-coding.md#lifecycle-minimums).** Code stays upgradable, production diagnosis uses logs and telemetry only, and developer-mode code can't reach production. They apply even if no standard covers them, and a stricter standard wins.
 

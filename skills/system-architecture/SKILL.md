@@ -27,7 +27,7 @@ When rules conflict, the first match in this list wins:
 
 Security is part of the design from the first sketch, and never a later add-on. Read [security.md](references/security.md) for every Design, Change and Review.
 
-- **Use current standards.** Look up the standards that fit the system type, sector and market, and apply them. Use the [lookup steps](references/security.md#find-the-current-standards), and label anything you couldn't verify.
+- **Use current standards.** Look up the standards that fit the system type, sector and market, and apply them. Use the [lookup steps](references/security.md#find-the-current-standards) and only the [allowed sources](references/security.md#allowed-sources), and label anything you couldn't verify.
 - **Model the threats.** Build a [threat model](references/security.md#threat-model) sized to the system.
 - **Apply the baseline.** Its [practices](references/security.md#baseline) need no stated requirement. A new security component must trace to a named threat or an applicable control.
 - **Hold the core controls.** The user can't waive the [core controls](references/security.md#core-controls). Other controls need a [recorded waiver](references/security.md#waivers) that accepts the specific risk.

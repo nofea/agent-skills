@@ -19,7 +19,7 @@ Set up a workspace so humans and agents can build software from specs. Every pro
 
 - **Never run git commands that change state.** That includes `git init`, `add`, `commit` and `pre-commit install`. List them as next steps for the user.
 - **Never delete or overwrite existing files without approval.** In existing repos, follow [references/workflow-existing-repo.md](references/workflow-existing-repo.md).
-- **Ask before installing anything** on the user's machine.
+- **Ask before installing anything** on the user's machine. Install from package managers, or from a pinned release whose checksum you've verified. Never download a script and run it.
 - **Never create signing keys, certificates, accounts or secrets, and never sign or publish.** List these as next steps for the user.
 - Report verification results as they are. If a check fails or was skipped, say so.
 
@@ -55,7 +55,7 @@ Then check the tools. Add `doxygen` to the list if a language uses Doxygen (see 
 bash <skill-dir>/scripts/doctor.sh <lang> [<lang>...] [doxygen]
 ```
 
-Run this inside `devenv shell` once `devenv.nix` exists. Until then, it reports the host's tools. devenv and a container engine are the only tools the host needs, apart from the licensed Unity and Unreal editors, which stay on the host. If something is missing, list it with the install command from [tool-install.md](references/tool-install.md). **Offer** to install it and wait for a yes. If the user says no, continue anyway: write by hand the files the init tool would have made, and mention the gap in the final report.
+Run this inside `devenv shell` once `devenv.nix` exists. Until then, it reports the host's tools. devenv and a container engine are the only tools the host needs, apart from the licensed Unity and Unreal editors, which stay on the host. If something is missing, list it with the install command from [tool-install.md](references/tool-install.md). **Offer** to install it and wait for a yes. Nix is the exception: the user installs it themselves. If the user says no, continue anyway: write by hand the files the init tool would have made, and mention the gap in the final report.
 
 ### 3. Confirm
 

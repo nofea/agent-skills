@@ -30,7 +30,7 @@ Each type changes the layout described in the language reference. These are the 
 
 ## Web app (frontend)
 
-- Usually TypeScript. Use the framework's official create command (Vite: `pnpm create vite@latest <name> --template react-ts`, or the template the user names). Then apply this scaffold's lint, test and security setup on top, replacing the template's default linter with Biome only if the template brought ESLint and the user agrees. Otherwise keep the template's ESLint.
+- Usually TypeScript. Use the framework's official create command (Vite: `pnpm create vite@<version> <name> --template react-ts`, or the template the user names, with `<version>` set to the current release). Then apply this scaffold's lint, test and security setup on top, replacing the template's default linter with Biome only if the template brought ESLint and the user agrees. Otherwise keep the template's ESLint.
 - The build output folder (`dist/`) is ignored by git, Biome and semgrep.
 - Static deploy: the Dockerfile is optional (nginx-unprivileged) and only written if the user asks.
 - README: the dev server command, build, and environment variables (`VITE_*`).

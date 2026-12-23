@@ -80,7 +80,7 @@ Every part fails eventually. For each one, ask:
 - For a product, spread one-off costs across units, such as engineering, certification and tooling. $50,000 ÷ 1,000 units = $50 a unit, before any parts.
 - A managed service costs more per hour than self-hosting, but usually costs less overall for a small team.
 - Check what grows with usage, such as per-request, per-token, data-transfer or per-unit costs.
-- Look up the vendor's current pricing if you can. Don't use remembered prices, and say when you're estimating. If no vendor is chosen, use a sample price and name it. If you can't look it up, say so and label the figure as unverified.
+- Look up current pricing on the vendor's own site if you can. Don't use remembered prices, and say when you're estimating. If no vendor is chosen, use a sample price and name it. If you can't look it up, say so and label the figure as unverified.
 
 ## Glossary
 
