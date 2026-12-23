@@ -152,7 +152,7 @@ Codex uses `codex plugin marketplace add google/elephant-goldfish-model` and the
 
 How it works:
 
-1. **Checks** that the four required skills are installed, and prints the install command for any that are missing. It also uses `grill-me`, `tdd` and `code-review` when they're installed, with written fallbacks when they aren't.
+1. **Checks** that the four required skills are installed, and prints the install command for any that are missing. It also uses `grilling` (from [mattpocock/skills](https://github.com/mattpocock/skills)), `tdd` and `code-review` when they're installed, with written fallbacks when they aren't.
 2. **Picks a mode.** Where the agent can resume a subagent with its context kept (today, Claude Code), it installs the Vishwakarma subagent in the same scope as the skill. Everywhere else, it runs the same build loop in your main session. [hosts.md](skills/vishwakarma/references/hosts.md) lists the hosts.
 3. **Gets the specs ready.** If `docs/` specs are missing, it runs `scaffold-project`. Then it asks you about gaps (missing acceptance criteria, open questions, contradictions) **one question at a time**, with a recommended answer, and writes each answer into the specs.
 4. **Reviews the specs with fresh eyes** using egm's `egm-review`: once after the specs are created or filled in, at the end of any milestone that changed what a spec says, and whenever you ask ("review the specs"). Reports go to `.egm/`, which is added to `.gitignore`. Clear problems such as contradictions and broken IDs are fixed, you're asked about the rest one question at a time, and decisions go into the existing `docs/` specs. It never makes new spec files.

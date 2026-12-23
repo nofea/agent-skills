@@ -12,13 +12,26 @@ The **launcher runs every spec review** in the main session. It can talk to the 
 
 Never review after every single edit.
 
+## Find egm
+
+`egm-review` is marked so that only the user can start it. It isn't in the host's skill list, and Claude Code's Skill tool refuses it. That doesn't mean egm is missing. Look for the plugin's folder instead:
+
+- **Claude Code:** run `claude plugin list --json` and find `egm@egm`. If it's there and enabled, its `installPath` is the plugin root.
+- **Other hosts:** use the host's own plugin list, or ask the user where egm is installed.
+
+If there's no enabled plugin, or you can't read `skills/egm-review/SKILL.md` under its root, go to [Without egm](#without-egm).
+
 ## How (with egm)
 
 1. Make sure `.egm/` is in the project's `.gitignore`. Add it if it's missing, and tell the user.
-2. Run `egm-review` once for each spec file to review, such as `docs/requirements.md`. In Claude Code the command is `/egm:egm-review <path>`; other hosts name it as their egm docs say. Put this line in the request so reports go into `.egm/`, not into the repo or `docs/`:
-   `EGM artifact directory: .egm`
-3. Use only `egm-review` (and `egm-review-loop` if the user asks). **Never** use `egm-draft`, `egm-brainstorm` or `egm-resolve` to write specs. They save designs under `docs/designs/`, and that breaks the one-of-each-spec rule. Changes go into the existing spec files.
-4. Read the reports in `.egm/` and triage each finding.
+2. Read `<plugin root>/skills/egm-review/SKILL.md` and follow it in this session. Don't call it with the Skill tool. Wherever egm's files say `${CLAUDE_PLUGIN_ROOT}`, use the plugin root you found. In Claude Code, start its reviewers as the plugin's own agents, such as `egm:egm-zoom-out`.
+3. Do that once for each spec file to review, with these inputs:
+   - `TargetFile`: the spec file, such as `docs/requirements.md`
+   - `GoldfishContext`: the other spec files in `docs/`
+   - `Step`: `uninterrupted`, so it writes its reports without stopping to ask, and never offers `egm-resolve`
+   - `EGM artifact directory: .egm/<spec name>`, such as `.egm/requirements`, so reports stay out of `docs/` and one spec's reports don't overwrite another's
+4. Use only `egm-review` (and `egm-review-loop` if the user asks). **Never** use `egm-draft`, `egm-brainstorm` or `egm-resolve` to write specs. They save designs under `docs/designs/`, and that breaks the one-of-each-spec rule. Changes go into the existing spec files.
+5. Read each `consolidated_review_report.md` under `.egm/` and triage each finding.
 
 ## Triage
 

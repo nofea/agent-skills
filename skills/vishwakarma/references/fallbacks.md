@@ -1,10 +1,10 @@
 # Fallbacks
 
-Use these steps when the host doesn't have `grill-me`, `tdd` or `code-review`. When it does, use the skill. The rules in [build-loop.md](build-loop.md#hard-rules) apply either way: in particular, ask one question at a time.
+Use these steps when the host doesn't have `grilling`, `tdd` or `code-review`. When it does, use the skill. The rules in [build-loop.md](build-loop.md#hard-rules) apply either way: in particular, ask one question at a time.
 
 ## Grilling
 
-Use this in place of `grill-me`, to settle a decision or something unclear with the user.
+Use this in place of the `grilling` skill, to settle a decision or something unclear with the user.
 
 1. List what's undecided. Order it so each question only depends on answers you already have.
 2. Ask **one** question per message, in the [question format](build-loop.md#asking-the-user). Word it so that "yes" accepts your recommendation.

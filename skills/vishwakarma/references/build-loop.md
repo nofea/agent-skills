@@ -21,7 +21,7 @@ This loop builds a project from its specs in `docs/` until the product matches t
 | Missing or broken project setup | `scaffold-project` | Required |
 | Tests first | `tdd` | [fallbacks.md](fallbacks.md#tests-first) |
 | Reviewing the diff | `code-review` | [fallbacks.md](fallbacks.md#review) |
-| Brainstorming unclear points with the user | `grill-me` | [fallbacks.md](fallbacks.md#grilling) |
+| Brainstorming unclear points with the user | `grilling`, one question per message | [fallbacks.md](fallbacks.md#grilling) |
 | Reviewing the specs with fresh eyes | `egm` plugin (`egm-review`), run by the launcher | [fallbacks.md](fallbacks.md#spec-review) |
 
 ## The cycle: one milestone at a time
