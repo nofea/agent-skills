@@ -17,9 +17,9 @@ Launch Vishwakarma, the builder. Vishwakarma builds a project from its specs in 
 
 ### 1. Check the required skills
 
-Vishwakarma builds with four skills from `nofea/agent-skills`: `scaffold-project`, `readable-code`, `simple-software-design` and `system-architecture`. Check that the host can load each one. For any that's missing, stop and print its install command, such as `npx skills add nofea/agent-skills@readable-code`, in the same scope (`-g` or not) as this skill.
+Vishwakarma builds with five skills from `nofea/agent-skills`: `scaffold-project`, `readable-code`, `simple-software-design`, `system-architecture` and `software-testing`. Check that the host can load each one. For any that's missing, stop and print its install command, such as `npx skills add nofea/agent-skills@readable-code`, in the same scope (`-g` or not) as this skill.
 
-`grilling` (from `mattpocock/skills`), `tdd` and `code-review` come from elsewhere and are optional. So is Google's **elephant-goldfish-model** plugin (`egm`), which reviews specs. Note which ones are available, because the loop uses them when they are and [fallbacks.md](references/fallbacks.md) when they aren't. `egm`'s skills don't show up in the host's skill list, so check for the plugin itself (see [spec-review.md](references/spec-review.md#find-egm)). If `egm` is missing, tell the user once how to install it (see [spec-review.md](references/spec-review.md#without-egm)), then carry on without it.
+`grilling` (from `mattpocock/skills`) and `code-review` come from elsewhere and are optional. So is Google's **elephant-goldfish-model** plugin (`egm`), which reviews specs. Note which ones are available, because the loop uses them when they are and [fallbacks.md](references/fallbacks.md) when they aren't. `egm`'s skills don't show up in the host's skill list, so check for the plugin itself (see [spec-review.md](references/spec-review.md#find-egm)). If `egm` is missing, tell the user once how to install it (see [spec-review.md](references/spec-review.md#without-egm)), then carry on without it.
 
 ### 2. Choose the mode and install the agent
 
@@ -52,7 +52,7 @@ Start the Vishwakarma subagent with a prompt whose **first line is exactly** `VI
 
 - the target milestones
 - the project root
-- which optional skills are available (`grilling`, `tdd`, `code-review`)
+- which optional skills are available (`grilling`, `code-review`)
 - the PR number or branch to review, if the user gave one
 
 ### 6. Relay questions
