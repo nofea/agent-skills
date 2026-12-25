@@ -18,6 +18,7 @@ npx skills add nofea/agent-skills@<skill-name> -g -y     # global, no prompts
 | [readable-code](skills/readable-code/SKILL.md) | Writes clean, human-readable code in any language, including game engine code |
 | [simple-software-design](skills/simple-software-design/SKILL.md) | Keeps code structure simple and secure, with SOLID, DRY, KISS and current secure-coding standards in any language, including games |
 | [system-architecture](skills/system-architecture/SKILL.md) | Designs, changes, reviews and explains secure systems, including games, using current security standards, and explains its reasoning as it goes |
+| [software-testing](skills/software-testing/SKILL.md) | Writes and runs tests of every kind in any language, from unit to load tests, and reports bugs with their root cause and steps to reproduce |
 | [vishwakarma](skills/vishwakarma/SKILL.md) | A builder agent that builds a project from its specs one milestone at a time, using the skills above, until the product matches the spec |
 
 ### scaffold-project
@@ -127,9 +128,36 @@ How it works:
 
 Explanations are on by default, including a short decision card for each hard-to-reverse choice. Say "skip the explanations" for terse output.
 
+### software-testing
+
+Makes agents write tests that can really fail, run them, and report honestly what happened. Once installed, it applies whenever your agent adds a feature, fixes a bug or refactors, and when you ask for tests, coverage, a bug reproduction or a load test.
+
+```bash
+npx skills add nofea/agent-skills@software-testing
+```
+
+What it covers:
+
+- **Unit and integration tests** through public interfaces, using real dependencies where practical.
+- **System functional tests** worked out from your spec, with a table showing which requirements are covered.
+- **Regression tests:** one for every fixed bug, before-and-after comparisons, and flaky test diagnosis.
+- **Database tests** on the real engine: queries, constraints, transactions, access rules and migrations.
+- **End-to-end and UI tests** for a few critical journeys.
+- **Property-based tests and fuzzing** for parsers, calculations and untrusted input.
+- **Performance and load tests** against a stated target.
+
+The rules:
+
+- **Real results only:** a test counts as passing only if the agent ran it. A run that matched no tests isn't a pass.
+- **The spec decides:** expected results come from the spec, not from what the code does today. If the spec is silent, the agent asks.
+- **Tests are never weakened** to make them pass.
+- **Bugs are reported, not fixed:** when a test exposes a bug in existing code, you get a full report with the evidence, root cause, steps to reproduce, impact and options for fixing it. You decide what happens next, or the agent that's using the skill does.
+- **Safe targets:** tests never run against production or shared data, and load tests on anything that isn't local need your agreement.
+- **Your tools:** it uses your project's framework and commands, and asks before adding a dependency.
+
 ### vishwakarma
 
-Vishwakarma is a builder agent. It turns the specs in `docs/` into working software and repeats the development cycle until the product matches them. It builds with the other four skills in this repo, so install them too.
+Vishwakarma is a builder agent. It turns the specs in `docs/` into working software and repeats the development cycle until the product matches them. It builds with the other five skills in this repo, so install them too.
 
 ```bash
 npx skills add nofea/agent-skills@vishwakarma
@@ -137,6 +165,7 @@ npx skills add nofea/agent-skills@scaffold-project
 npx skills add nofea/agent-skills@readable-code
 npx skills add nofea/agent-skills@simple-software-design
 npx skills add nofea/agent-skills@system-architecture
+npx skills add nofea/agent-skills@software-testing
 ```
 
 Optional, for spec reviews: Google's [elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) plugin (`egm`). It's a plugin, so install the whole thing, not only its skills. In Claude Code:
@@ -152,11 +181,11 @@ Codex uses `codex plugin marketplace add google/elephant-goldfish-model` and the
 
 How it works:
 
-1. **Checks** that the four required skills are installed, and prints the install command for any that are missing. It also uses `grilling` (from [mattpocock/skills](https://github.com/mattpocock/skills)), `tdd` and `code-review` when they're installed, with written fallbacks when they aren't.
+1. **Checks** that the five required skills are installed, and prints the install command for any that are missing. It also uses `grilling` (from [mattpocock/skills](https://github.com/mattpocock/skills)) and `code-review` when they're installed, with written fallbacks when they aren't.
 2. **Picks a mode.** Where the agent can resume a subagent with its context kept (today, Claude Code), it installs the Vishwakarma subagent in the same scope as the skill. Everywhere else, it runs the same build loop in your main session. [hosts.md](skills/vishwakarma/references/hosts.md) lists the hosts.
 3. **Gets the specs ready.** If `docs/` specs are missing, it runs `scaffold-project`. Then it asks you about gaps (missing acceptance criteria, open questions, contradictions) **one question at a time**, with a recommended answer, and writes each answer into the specs.
 4. **Reviews the specs with fresh eyes** using egm's `egm-review`: once after the specs are created or filled in, at the end of any milestone that changed what a spec says, and whenever you ask ("review the specs"). Reports go to `.egm/`, which is added to `.gitignore`. Clear problems such as contradictions and broken IDs are fixed, you're asked about the rest one question at a time, and decisions go into the existing `docs/` specs. It never makes new spec files.
-5. **Builds one milestone per cycle:** design (`system-architecture`, `simple-software-design`), tests first for each acceptance criterion, code (`readable-code`), `make check`, then a review of the uncommitted diff (and of a PR you name).
+5. **Builds one milestone per cycle:** design (`system-architecture`, `simple-software-design`), tests first for each acceptance criterion (`software-testing`), code (`readable-code`), `make check`, then a review of the uncommitted diff (and of a PR you name).
 6. **Handles review findings.** It fixes obvious bugs on its own: a mismatch with the spec, a crash or wrong result, or a security flaw the specs already rule out. It asks you about everything else, one question at a time, and records each decision in `docs/`.
 7. **Stops** only when every acceptance criterion has a passing test, `make check` is green, the review is clean and every task is ticked. After 3 cycles in a row with no progress, it stops and asks you how to proceed.
 

@@ -1,6 +1,6 @@
 # Fallbacks
 
-Use these steps when the host doesn't have `grilling`, `tdd` or `code-review`. When it does, use the skill. The rules in [build-loop.md](build-loop.md#hard-rules) apply either way: in particular, ask one question at a time.
+Use these steps when the host doesn't have `grilling` or `code-review`. When it does, use the skill. The rules in [build-loop.md](build-loop.md#hard-rules) apply either way: in particular, ask one question at a time.
 
 ## Grilling
 
@@ -12,16 +12,6 @@ Use this in place of the `grilling` skill, to settle a decision or something unc
 4. Write the answer into the right spec straight away. A settled answer can change which questions are still needed, so re-check the list.
 5. Look facts up yourself (code, docs, tools). Only decisions go to the user.
 6. Stop when nothing is undecided, and sum up what was decided in two or three lines.
-
-## Tests first
-
-Use this in place of `tdd`.
-
-1. **Red:** write one test for one acceptance criterion, named after its ID. Run it and watch it fail for the expected reason.
-2. **Green:** write the least code that makes it pass. Run the test file.
-3. **Refactor:** tidy the code and the tests while they stay green, following `readable-code` and `simple-software-design`.
-4. Repeat for the next criterion. Run the full suite (`make test`) at the end of each task.
-5. Test behaviour through public interfaces, not internals. Add an integration test wherever a criterion crosses a boundary such as a file, a network call or a CLI.
 
 ## Review
 

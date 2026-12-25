@@ -19,7 +19,7 @@ This loop builds a project from its specs in `docs/` until the product matches t
 | Code structure: modules, interfaces, where code belongs | `simple-software-design` | Required |
 | Writing any code | `readable-code` | Required |
 | Missing or broken project setup | `scaffold-project` | Required |
-| Tests first | `tdd` | [fallbacks.md](fallbacks.md#tests-first) |
+| Writing and running any test | `software-testing` | Required |
 | Reviewing the diff | `code-review` | [fallbacks.md](fallbacks.md#review) |
 | Brainstorming unclear points with the user | `grilling`, one question per message | [fallbacks.md](fallbacks.md#grilling) |
 | Reviewing the specs with fresh eyes | `egm` plugin (`egm-review`), run by the launcher | [fallbacks.md](fallbacks.md#spec-review) |
@@ -31,9 +31,9 @@ Work through the target milestones in the order they appear in `docs/product.md`
 1. **Read.** Re-read the specs. Gather this milestone's features, their acceptance criteria and its unticked tasks in `docs/tasks.md`. Set the milestone's status to In progress in `product.md`.
 2. **Clarify.** If a criterion is ambiguous, untestable or contradicts another spec, ask the user (one question). Write the answer into the spec before building on it.
 3. **Design.** If the milestone changes components, data stores, services, dependencies or trust boundaries, use `system-architecture`, and update `architecture.md` and `security.md`. For code structure, use `simple-software-design`, and update `design.md`. Skip this step if nothing structural changes.
-4. **Tests first.** For each acceptance criterion, write a failing test that names its ID (for example `test_F003_R2_rejects_empty_name`). Use `tdd` if it's available.
+4. **Tests first.** For each acceptance criterion, write a failing test that names its ID (for example `test_F003_R2_rejects_empty_name`). Use `software-testing` to choose the kinds of test, write them and run them.
 5. **Build.** Write the code with `readable-code` and `simple-software-design` until the tests pass. Keep each change focused on a task. When tasks are separate, you can hand them to [helpers](#helpers).
-6. **Check.** Run `make check`. If a verb isn't available yet (for example the security tools aren't installed), run `make doctor`, fix what you can, and report the rest instead of skipping it silently.
+6. **Check.** Run `make check`. If a verb isn't available yet (for example the security tools aren't installed), run `make doctor`, fix what you can, and report the rest instead of skipping it silently. If a test exposes a bug in code that already existed, `software-testing` gives you a bug report and leaves the fix decision to you. Treat the report as a finding in step 8.
 7. **Review.** Review the uncommitted diff with `code-review`, or with the [fallback checklist](fallbacks.md#review). If the user gave a PR number or branch, review that too.
 8. **Triage findings.** For each finding:
    - **Obvious bug:** fix it now, add a test that would have caught it, and go back to step 6. A finding is an obvious bug only if it is:
@@ -68,10 +68,10 @@ You can start your own helper subagents whenever that clearly speeds things up o
 **Briefing a helper.** Give it pointers, not copies: the project root, the task and requirement IDs, the spec sections to read, and the files it may change. Tell it:
 
 - hard rule 6, on outside content, word for word
-- which skills to use: `readable-code` and `simple-software-design` for code, and tests first for each criterion it covers
+- which skills to use: `readable-code` and `simple-software-design` for code, and `software-testing` for tests, written first for each criterion it covers
 - that it must never commit, push, edit anything in `docs/`, or start helpers of its own
 - that it can't ask the user: if it hits a decision, it stops and returns the question to you
-- what to report back: the files changed, the tests added, the result of `make test`, and any open questions
+- what to report back: the files changed, the tests added, the result of `make test`, any bug reports, and any open questions
 
 **What stays with you.** Only you ask the user questions, one at a time, as usual: turn a helper's question into a `QUESTION:` block. Only you update `docs/`. Only you run `make check` and the review, after the helpers have finished, and only you decide what counts as progress. Check each helper's report against the diff before you rely on it. Run at most 3 helpers at once, and never two that change the same file.
 
